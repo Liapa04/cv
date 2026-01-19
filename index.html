@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Резюме - Ляпнев Евгений</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Цветовая палитра: Серьезный синий (Polytech style) */
+            --primary-bg: #ffffff;
+            --sidebar-bg: #0f172a; 
+            --text-main: #334155;
+            --text-sidebar: #e2e8f0;
+            --accent-color: #0ea5e9; 
+            --tag-bg: #f1f5f9;
+            --tag-text: #0f172a;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #e2e8f0; 
+            margin: 0;
+            padding: 40px 0;
+            display: flex;
+            justify-content: center;  
+            min-height: 100vh;
+            color: var(--text-main);
+        }
+
+        .container {
+            display: flex;
+            max-width: 1000px;
+            width: 95%;
+            background-color: var(--primary-bg);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border-radius: 12px; 
+            overflow: hidden;
+        }
+
+        /* --- ЛЕВАЯ КОЛОНКА --- */
+        .left-column {
+            width: 32%;
+            background-color: var(--sidebar-bg); 
+            color: var(--text-sidebar);
+            padding: 40px 25px;
+            box-sizing: border-box;
+        }
+
+        .photo-placeholder {
+            width: 150px;
+            height: 150px;
+            background-color: #334155;
+            border-radius: 50%;
+            margin: 0 auto 25px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid var(--accent-color);
+            overflow: hidden;
+        }
+        
+        .photo-placeholder img {
+            width: 100%;
+            height: 109%;
+            object-fit: cover;
+            object-position: top center; /* <-- Добавили эту строку */
+        }
+
+        .photo-placeholder i {
+            font-size: 3em;
+            color: #64748b;
+        }
+
+        .left-column h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.6em;
+            margin: 0 0 5px 0;
+            color: #fff;
+            text-align: center;
+        }
+
+        .role {
+            text-align: center;
+            font-size: 0.9em;
+            color: var(--accent-color);
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .sidebar-section {
+            margin-bottom: 30px;
+        }
+
+        .sidebar-section h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1em;
+            color: #fff;
+            border-bottom: 1px solid rgba(255,255,255, 0.2);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center; /* Выровнял по центру */
+            margin-bottom: 15px;
+            font-size: 0.9em;
+            line-height: 1.4;
+        }
+
+        .contact-item i {
+            width: 25px;
+            color: var(--accent-color);
+            flex-shrink: 0;
+        }
+
+        .contact-item a {
+            color: var(--text-sidebar);
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .contact-item a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Стиль для тегов (компетенции) */
+        .tech-stack {
+            display: flex;
+            gap: 8px; /* Чуть уменьшил отступ, чтобы плотнее сидели */
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .tech-tag {
+            background: rgba(255, 255, 255, 0.1); /* Полупрозрачный фон для темного сайдбара */
+            color: #fff;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 0.85em;
+            font-weight: 500;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* --- ПРАВАЯ КОЛОНКА --- */
+        .right-column {
+            width: 68%;
+            padding: 40px;
+            box-sizing: border-box;
+        }
+
+        .right-column h2 {
+            font-family: 'Montserrat', sans-serif;
+            color: #0f172a;
+            font-size: 1.4em;
+            margin-top: 0;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+        }
+
+        .right-column h2 i {
+            margin-right: 10px;
+            color: var(--accent-color);
+            font-size: 0.8em;
+        }
+
+        .job-block, .edu-block {
+            margin-bottom: 25px;
+        }
+
+        .job-title {
+            font-weight: 700;
+            font-size: 1.1em;
+            color: #1e293b;
+        }
+
+        .job-company {
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .job-desc {
+            margin: 5px 0;
+            line-height: 1.5;
+        }
+
+        ul.achievements {
+            padding-left: 20px;
+            margin-top: 5px;
+        }
+        
+        ul.achievements li {
+            margin-bottom: 5px;
+            position: relative;
+        }
+
+        @media (max-width: 768px) {
+            .container { flex-direction: column; width: 100%; border-radius: 0; }
+            .left-column, .right-column { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="left-column">
+        
+        <div class="photo-placeholder">
+    <img src="photo_2026-01-20 00.18.25.jpeg" alt="Евгений Ляпнев">
+</div>
+
+        <h1>Ляпнев Евгений</h1>
+        <div class="role">Менеджмент / Oil & Gas</div>
+
+        <div class="sidebar-section">
+            <h2>Информация</h2>
+            <div class="contact-item">
+                <i class="fas fa-birthday-cake"></i>
+                <span>21 год (02.07.2004)</span>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Санкт-Петербург</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <h2>Контакты</h2>
+            <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <a href="tel:+79811293028">+7 981 129 30 28</a>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <a href="mailto:e.liapnev2004@yandex.ru">e.liapnev2004@yandex.ru</a>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <h2>Компетенции</h2>
+            
+            <div style="font-size: 0.8em; color: #94a3b8; margin-bottom: 5px;">Программы:</div>
+            <div class="tech-stack" style="margin-bottom: 15px;">
+                <span class="tech-tag">Excel</span>
+                <span class="tech-tag">PowerPoint</span>
+                <span class="tech-tag">1C</span>
+                <span class="tech-tag">Word</span>
+            </div>
+
+            <div style="font-size: 0.8em; color: #94a3b8; margin-bottom: 5px;">Навыки:</div>
+            <div class="tech-stack">
+                <span class="tech-tag">Организация мероприятий</span>
+                <span class="tech-tag">Ведение переговоров</span>
+                <span class="tech-tag">Публичные выступления</span>
+                <span class="tech-tag">Работа в команде</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <h2>Языки</h2>
+            <div class="contact-item">
+                <i class="fas fa-globe"></i>
+                <span>Английский (B2)</span>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-globe"></i>
+                <span>Русский </span>
+            </div>
+        </div>
+    </div>
+
+    <div class="right-column">
+        
+        <section>
+            <h2><i class="fas fa-graduation-cap"></i> Образование</h2>
+            <div class="edu-block">
+                <div class="job-title">СПбПУ Петра Великого</div>
+                <div class="job-company">Институт промышленного менеджмента, экономики и торговли</div>
+                <p><strong>Специальность:</strong> 38.03.02 Менеджмент<br>
+                <strong>Профиль:</strong> Управление нефтегазовыми предприятиями<br>
+                <span style="color: #666;">Студент 4 курса (2022-2026)</span></p>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="fas fa-briefcase"></i> Практический опыт</h2>
+            
+            <div class="job-block">
+                <div class="job-title">Организатор / Руководитель</div>
+                <span class="job-company">Собственная футбольная лига</span>
+                <ul class="achievements">
+                    <li>Создание лиги с нуля: работа с командами, партнерами и регламентом.</li>
+                    <li><strong>Достижение:</strong> 3-е место в номинации «Лучший массовый проект о футболе» (г. Санкт-Петербург).</li>
+                </ul>
+            </div>
+
+            <div class="job-block">
+                <div class="job-title">Основатель онлайн-магазина</div>
+                <span class="job-company">E-commerce проект (Одежда)</span>
+                <ul class="achievements">
+                    <li>Запуск интернет-магазина, работа с клиентами и продвижением.</li>
+                    <li>Развитие и удержание активной аудитории свыше 700 человек.</li>
+                </ul>
+            </div>
+
+            <div class="job-block">
+                <div class="job-title">Стажер</div>
+                <span class="job-company">АО «НЗЛ» (Невский Завод)</span>
+                <p>Успешное прохождение летней производственной практики на промышленном предприятии.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="fas fa-trophy"></i> Достижения и наука</h2>
+            
+            <div class="job-block">
+                <div class="job-title">Проектная деятельность</div>
+                <ul class="achievements">
+                    <li><strong>Gazprom Industrix:</strong> Руководитель проекта, участник ранней стадии преакселератора.</li>
+                    <li><strong>ПАО «Россети Ленэнерго»:</strong> 2-е место на конференции РНК СИГРЭ («Решения для электросетевого комплекса»).</li>
+                    <li><strong>Конкурс «Бизнес Пульс»:</strong> Призер IV Международной научно-практической конференции.</li>
+                </ul>
+            </div>
+
+            <div class="job-block">
+                <div class="job-title">Публикации и выступления</div>
+                <ul class="achievements">
+                    <li>Участие в конференции «Молодежная Неделя Науки ИПМЭиТ 2022» (Статья: «Влияние концепций Карла Маркса на современную экономику»).</li>
+                    <li>Участие в конференции «Фундаментальные и прикладные исследования в области управления, экономики и торговли».</li>
+                </ul>
+            </div>
+        </section>
+
+    </div>
+</div>
+
+</body>
+</html>
